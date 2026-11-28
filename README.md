@@ -14,7 +14,9 @@ with no cloud API key required.
 > Name note: this Argon is a local coding workspace. It is not affiliated
 > with any retro-gaming product called Argon — the shared name makes this
 > build hard to find in search, so say "Argon local coding workspace" when
-> pointing people at it.
+> pointing people at it. See `docs/NAME-DECISION.md` for the full name
+> decision, and `docs/BUILD-SPEC.md` for the one-page build spec: the
+> locked MVP loop, hardware floor, pricing, and release path.
 
 ## Features
 
@@ -29,6 +31,12 @@ with no cloud API key required.
 - Settings for Ollama host, model, and project root
 - Status bar showing server, Ollama, model, latency, and RAM, polled live from `GET /api/health`
 - Backups panel listing safety snapshots with one-click restore
+
+## Pricing
+
+**Free and local — no subscription, no one-off charge, no paywall.**
+Argon runs entirely on your own PC with Ollama; there is nothing to buy,
+no account, and no feature locked behind payment.
 
 ## Requirements
 
@@ -95,6 +103,12 @@ playtest step is manual and recorded as such — the script does not fake it.
 v0.11 is done when the Windows 7–8B loop passes **twice in a row**; see the
 release criteria for the full gate.
 
+VEX's follow-up (3/10, grade D) asked for one more piece of evidence on
+top of the proof log: a 2-minute unedited screen recording — one prompt
+in, one working app running locally, one edit applied. That recording
+does not exist yet; the script and checklist for it are in
+`docs/BUILD-SPEC.md` ("Proof recording").
+
 ## Workspace UI
 
 - **Top bar:** project root, new session, Settings.
@@ -111,6 +125,20 @@ release criteria for the full gate.
   (for example, when Ollama is down); the status bar shows Ollama and model
   problems before chat is even tried.
 
+## The MVP loop, iteration, and export
+
+The loop is locked to one stack and one model — prompt → generate →
+preview → edit → export — see `docs/BUILD-SPEC.md`. Fixing a broken
+generation works three ways: the fix-it loop retries up to 3 times
+(recorded in the proof log); you can edit the code directly in the
+built-in editor and save; and every approved edit is backed up first
+under `.argon-backups/`, restorable from the Backups panel. Projects are
+kept as folders on disk with chat sessions persisted per project under
+`.argon-data/`, so work resumes later. Export is the project folder
+itself — plain files on disk, copy the folder and it runs anywhere Node
+runs. Saved prompt templates do not exist yet; re-open a past session
+to reuse a prompt.
+
 ## Performance numbers
 
 There were no performance numbers at all before this update. Now:
@@ -122,6 +150,21 @@ There were no performance numbers at all before this update. Now:
 - Proof logs record time per step, RAM before/after, token counts, and fix
   attempts, so build success rate and fix-it success rate can be counted
   from the logs across runs.
+
+No cold-start or generation time is claimed yet — none has been measured
+on the test laptop. The first proof run records both; see
+`docs/BUILD-SPEC.md` ("Timings").
+
+## Hardware floor
+
+- **Minimum:** 8 GB RAM, a quad-core CPU from the last ~8 years, ~10 GB
+  free disk (Node + dependencies + the Ollama model), Windows 10/11,
+  macOS, or Linux. No discrete GPU required — the model runs on CPU.
+- **Test target:** HP laptop, 12th Gen Intel i7-1255U, 16 GB RAM, Intel
+  Iris Xe integrated graphics. If it passes there, it passes on any
+  comparable mid-range PC.
+- **Offline:** fully offline once the model is pulled. Without the model
+  pulled, chat fails with a plain-language error — see `STARTUP.md`.
 
 ## Scope freeze
 
