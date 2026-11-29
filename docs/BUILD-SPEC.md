@@ -27,7 +27,9 @@ prompt -> generate -> preview -> edit -> export
 Cut until this loop is reliable: no model hosting, no multi-framework
 support, no deployment step, no phone fallback, no 14B trial, no agent
 roles or multi-step autonomy. See `SCOPE-FREEZE.md` — the freeze lifts
-only when the Windows 7–8B loop passes twice in a row.
+only when the Windows 7–8B loop passes twice in a row. The phone fallback
+uses only small on-device models, so it cannot substitute for proving the
+PC/Ollama workflow; a phone run never counts toward the gate.
 
 ## One stack, one model
 
@@ -121,12 +123,17 @@ same name.
   with a proof log in `proof-runs/`.
 - **Distribution:** this repo + `npm install` / `npm start`. No store
   listing, no installer, no hosted demo until the gate passes.
+- **Support:** GitHub Issues in this repo only — no paid support, no
+  SLA, and no other support channel until the gate passes.
+
+See `docs/RELEASE.md` for the full release, distribution, pricing, and
+support path.
 
 ## Proof recording (VEX fix #1) — not yet done
 
 The required evidence is a 2-minute unedited screen recording: one
 prompt in, one working app running locally, one edit applied — no slides
-or mockups. It does not exist yet, because the loop has not passed on
+nor mockups. It does not exist yet, because the loop has not passed on
 the laptop. When it is recorded:
 
 1. Run `npm run doctor` (all PASS), then `npm start`.

@@ -52,6 +52,18 @@ The script cannot click through a game, so it records the playtest as
    gate (two in a row — see `docs/v0.11-release-criteria.md`) once the
    playtest is filled in as `pass`.
 
+## The proof report is the baseline for the next build
+
+No new role or feature is built until this proof passes (see
+`SCOPE-FREEZE.md`). When it does, the first passing run's proof log is the
+baseline for the next build: its per-step times, RAM before and after,
+token counts, and fix attempts used are copied into
+`docs/PERFORMANCE-LOG.md`, and the next build's proof log is compared
+against those numbers. A regression must be explained in the log before
+any work built on top of the baseline is accepted. Until a passing log
+exists, there is no baseline — nothing is claimed as measured, and no
+next-build work starts.
+
 ## If the Zombie build stalls
 
 If the Zombie shootout fails its build check after 3 fix attempts, record
