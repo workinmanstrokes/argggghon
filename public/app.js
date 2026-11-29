@@ -6,6 +6,7 @@ let currentContent = '';
 let contextFiles = []; // [{ path, content }]
 let sessionId = null;
 let pendingProposal = null; // { path, content }
+let lastMessage = null; // last prompt sent, kept so a failed chat can be retried without retyping
 
 async function api(path, opts) {
   const res = await fetch(path, opts);
@@ -35,6 +36,11 @@ async function loadTree(dir = '.') {
 }
 
 async function openFile(filePath) {
+  // Don't silently throw away unsaved edits when switching files.
+  if (currentFile && $('editor').value !== currentContent
+      && !window.confirm(`You have unsaved changes in ${currentFile}. Switch file and lose them?`)) {
+    return;
+  }
   const { content } = await api(`/api/file?path=${encodeURIComponent(filePath)}`);
   currentFile = filePath;
   currentContent = content;
@@ -103,12 +109,16 @@ function showDiff(proposal) {
   $('diffPanel').hidden = false;
 }
 
-async function sendChat() {
+async function sendChat(messageOverride, isRetry = false) {
   const input = $('chatInput');
-  const message = input.value.trim();
+  const message = (messageOverride ?? input.value).trim();
   if (!message) return;
-  input.value = '';
-  addMessage('user', message);
+  lastMessage = message;
+  $('retryBtn').disabled = false;
+  if (!isRetry) {
+    input.value = '';
+    addMessage('user', message);
+  }
 
   // @mentions add files to context for this message.
   const mentioned = [...message.matchAll(/@([^\s]+)/g)].map((m) => m[1]);
@@ -134,9 +144,14 @@ async function sendChat() {
     const proposal = parseProposal(reply);
     if (proposal) showDiff(proposal);
   } catch (err) {
-    thinking.textContent = 'Error: ' + err.message;
+    // Plain-language failure, and the prompt is kept: Retry resends it.
+    thinking.textContent = 'Error: ' + err.message + ' — your prompt was kept, press Retry to send it again.';
   }
 }
+
+// Retry resends the last prompt without retyping it and without losing
+// the work in the editor or the chat history.
+$('retryBtn').onclick = () => { if (lastMessage) sendChat(lastMessage, true); };
 
 $('sendBtn').onclick = sendChat;
 $('chatInput').addEventListener('keydown', (e) => {

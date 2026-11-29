@@ -10,6 +10,10 @@ sharing the name:
   search, installs, and the name in users' minds.
 - **Argon 2D** and **Argon Drift** — further same-name products in
   adjacent spaces.
+- **argon.rip** — a Lua scripting app sharing the name in a
+  developer-tooling-adjacent space, so even a developer audience can
+  land on the wrong Argon. Any search, store, or trademark check for
+  this name must cover argon.rip as well as the retro-gaming Argon.
 
 A bare "Argon" builder will be buried under, and confused with, the
 retro-gaming emulator. That is a real identity and discoverability
@@ -26,6 +30,8 @@ presented as **"Argon — Local Coding Workspace"** (short form:
 Code-style workspace where Argon edits your project files." The README
 already carries that qualifier; use it in every listing, link, and
 description. No separate domain has been bought — do not claim one.
+The check behind this decision now covers both colliding products named
+in the review: the retro-gaming Argon and argon.rip (Lua scripting).
 
 ## What was NOT done
 

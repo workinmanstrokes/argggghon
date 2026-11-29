@@ -61,7 +61,9 @@ measured on the test laptop. The first proof run records them:
   from `GET /api/health` and the proof log.
 
 Until a proof log exists, treat any timing number you see elsewhere
-about Argon as unmeasured. The proof gate is defined in
+about Argon as unmeasured. Record every measured run in
+`docs/PERFORMANCE-LOG.md` — never fill its numbers from memory or from
+another machine. The proof gate is defined in
 `docs/v0.11-release-criteria.md`.
 
 ## Iteration story — fixing a broken generation

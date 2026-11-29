@@ -12,11 +12,12 @@ The first version runs entirely locally using [Ollama](https://ollama.com),
 with no cloud API key required.
 
 > Name note: this Argon is a local coding workspace. It is not affiliated
-> with any retro-gaming product called Argon — the shared name makes this
-> build hard to find in search, so say "Argon local coding workspace" when
-> pointing people at it. See `docs/NAME-DECISION.md` for the full name
-> decision, and `docs/BUILD-SPEC.md` for the one-page build spec: the
-> locked MVP loop, hardware floor, pricing, and release path.
+> with any retro-gaming product called Argon, or with the argon.rip Lua
+> scripting app — the shared name makes this build hard to find in search,
+> so say "Argon local coding workspace" when pointing people at it. See
+> `docs/NAME-DECISION.md` for the full name decision, and
+> `docs/BUILD-SPEC.md` for the one-page build spec: the locked MVP loop,
+> hardware floor, pricing, and release path.
 
 ## Features
 
@@ -153,7 +154,9 @@ There were no performance numbers at all before this update. Now:
 
 No cold-start or generation time is claimed yet — none has been measured
 on the test laptop. The first proof run records both; see
-`docs/BUILD-SPEC.md` ("Timings").
+`docs/BUILD-SPEC.md` ("Timings") and record each run in
+`docs/PERFORMANCE-LOG.md` (model download size, RAM, cold start, and
+time to first working app).
 
 ## Hardware floor
 

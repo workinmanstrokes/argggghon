@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argon — Local Workspace</title>
+<title>Argon — Local Coding Workspace</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">Argon</div>
+  <div class="brand">Argon — Local Coding Workspace</div>
   <div class="project" id="projectRoot">Loading project…</div>
   <div class="top-actions">
     <button id="newSessionBtn" title="Start a new chat session">+ New session</button>
@@ -74,8 +74,9 @@
     <div class="chat-input">
       <input id="chatInput" type="text" placeholder="Ask Argon… mention files with @path/to/file" autocomplete="off">
       <button id="sendBtn">Send</button>
+      <button id="retryBtn" disabled title="Resend your last prompt">Retry</button>
     </div>
-    <p class="hint">Argon only proposes edits. Nothing is written until you approve a diff, and a backup is made first.</p>
+    <p class="hint">Argon only proposes edits. Nothing is written until you approve a diff, and a backup is made first. If a reply fails, Retry resends your last prompt — nothing you typed is lost.</p>
   </section>
 </main>
 <script src="app.js"></script>
