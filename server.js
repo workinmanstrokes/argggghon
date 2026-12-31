@@ -16,9 +16,15 @@ const settings = {
   ollamaModel: OLLAMA_MODEL,
 };
 
-const DATA_DIR = path.join(settings.projectRoot, '.argon-data');
-const BACKUP_DIR = path.join(settings.projectRoot, '.argon-backups');
-const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+function dataDir() {
+  return path.join(settings.projectRoot, '.argon-data');
+}
+function backupDir() {
+  return path.join(settings.projectRoot, '.argon-backups');
+}
+function sessionsFile() {
+  return path.join(dataDir(), 'sessions.json');
+}
 const STARTED_AT = Date.now();
 
 const app = express();
@@ -42,14 +48,14 @@ function ensureDir(dir) {
 // --- sessions ------------------------------------------------------------
 function loadSessions() {
   try {
-    return JSON.parse(fs.readFileSync(SESSIONS_FILE, 'utf8'));
+    return JSON.parse(fs.readFileSync(sessionsFile(), 'utf8'));
   } catch {
     return [];
   }
 }
 function saveSessions(sessions) {
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(SESSIONS_FILE, JSON.stringify(sessions, null, 2));
+  ensureDir(dataDir());
+  fs.writeFileSync(sessionsFile(), JSON.stringify(sessions, null, 2));
 }
 
 // --- file APIs -----------------------------------------------------------
@@ -88,10 +94,11 @@ app.post('/api/file', (req, res) => {
       return res.status(400).json({ error: 'path and content are required strings' });
     }
     const file = resolveInsideRoot(relPath);
-    ensureDir(BACKUP_DIR);
+    const bdir = backupDir();
+    ensureDir(bdir);
     if (fs.existsSync(file)) {
       const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-      const backup = path.join(BACKUP_DIR, `${relPath.replace(/\//g, '__')}.${stamp}.bak`);
+      const backup = path.join(bdir, `${relPath.replace(/\//g, '__')}.${stamp}.bak`);
       ensureDir(path.dirname(backup));
       fs.copyFileSync(file, backup);
     }
@@ -105,8 +112,9 @@ app.post('/api/file', (req, res) => {
 
 app.get('/api/backups', (req, res) => {
   try {
-    if (!fs.existsSync(BACKUP_DIR)) return res.json({ backups: [] });
-    const backups = fs.readdirSync(BACKUP_DIR).sort().reverse();
+    const bdir = backupDir();
+    if (!fs.existsSync(bdir)) return res.json({ backups: [] });
+    const backups = fs.readdirSync(bdir).sort().reverse();
     res.json({ backups });
   } catch (err) {
     res.status(400).json({ error: err.message });

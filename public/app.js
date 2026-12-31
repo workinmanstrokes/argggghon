@@ -22,6 +22,18 @@ async function loadTree(dir = '.') {
   $('projectRootInput').value = root;
   const tree = $('tree');
   tree.innerHTML = '';
+  const normalized = (dir || '.').replace(/\\/g, '/').replace(/\/+$/, '');
+  if (normalized && normalized !== '.') {
+    const parts = normalized.split('/');
+    parts.pop();
+    const parent = parts.length ? parts.join('/') : '.';
+    const up = document.createElement('li');
+    up.textContent = '📁 ..';
+    up.className = 'dir';
+    up.title = parent;
+    up.onclick = () => loadTree(parent);
+    tree.appendChild(up);
+  }
   for (const entry of entries) {
     const li = document.createElement('li');
     li.textContent = (entry.type === 'dir' ? '📁 ' : '📄 ') + entry.name;
@@ -194,7 +206,12 @@ async function loadSessions() {
     };
     list.appendChild(li);
   }
-  if (!sessions.length) {
+  if (sessions.length && !sessionId) {
+    const latest = sessions[sessions.length - 1];
+    sessionId = latest.id;
+    $('chatLog').innerHTML = '';
+    for (const m of latest.messages) addMessage(m.role, m.content);
+  } else if (!sessions.length) {
     const s = await api('/api/sessions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
